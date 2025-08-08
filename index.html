@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+        <style>
+            /* .one {
+                width: 100px;
+                height: 100px;
+                background: #910104;
+                border-radius: 50%;
+                margin: auto; 
+                transition: all 2s;
+            }
+
+            .two {
+                width: 500px;
+                height: 500px;
+                background: #182F68;
+                border-radius: 50%;
+                margin: auto;
+                transition: all 2s;
+            } */
+
+            div {
+                border: 2px solid black;
+                background-color: rgb(155, 111, 57);
+            }
+            #container p {
+                display: none;
+            }
+        </style>
+    </head>
+    <body>
+        <h2>Pet Supply Customer</h2>
+
+        <div id="container">
+
+            <p class="hide">&ldquo;Dogs teach us a very important lesson in life: The mailman is not to be trusted.&ldquo;<br>&mdash;Sian Ford</p>
+
+            <p class="hide">&ldquo;The bond with a true dog is as lasting as the ties of this earth will ever be.&ldquo;<br>&mdash;Konrad Lorenz</p>
+
+            <p class="hide">&ldquo;Animals are such agreeable friends—they ask no questions; they pass no criticisms..&ldquo;<br>&mdash;Sian Ford</p>
+
+            <p class="hide">&ldquo;"Pets are not our whole life, but they make our lives whole.&ldquo;<br>&mdash;Leonardo da Vinci</p>
+
+            <p class="hide">&ldquo;A house is not a home without a pet.&ldquo;<br>&mdash;Orhan Pamuk</p>
+        </div>
+        <script>
+            //  var theDiv = document.getElementById("thediv");
+            //  var currentClass = "one";
+
+            //  function classRotator(){
+            //     if( currentClass === "one"){
+            //         setTimeout( function(){
+            //             theDiv.className = "two";
+            //             currentClass = "two";
+            //             classRotator(); }, 2000)
+            //     }
+            //     else {
+            //         setTimeout ( function(){
+            //             theDiv.className = "one";
+            //             currentClass = "one";
+            //             classRotator();}, 2000 )
+            //     }
+            //  }
+
+            //  classRotator(); 
+            (function(){
+                "use strict";
+
+                let counter = 1;
+
+                function contentRotator(){
+                    $(`#container p:nth-child(${counter})`).fadeIn(2000, function(){
+                        if( $(this).is(`#container p:last-child`)){
+                            setTimeout( function(){
+                            $(`container p:nth-child(${counter})`).fadeIn(2000, function(){
+                                counter = 1;
+                                contentRotator();
+                            });
+                            }, 7000 );
+                        }
+                        else {
+                        setTimeout( function(){
+                            $(`#container p:nth-child(${counter})`).fadeOut(2000, function(){
+                                counter++;
+                                contentRotator();
+                            });
+                        }, 7000);
+                    }
+                });
+            }
+            contentRotator();
+        })();
+        </script> 
+
+    </body>
+</html>
